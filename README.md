@@ -1,56 +1,50 @@
-# Welcome to your Expo app 👋
+# Cardápio App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+App Expo (SDK 58) para planejar as refeições da semana e gerar a lista de compras automaticamente.
 
-## Get started
+- **Cardápio**: Segunda a Domingo, com Almoço e Jantar. "Adicionar receita" abre o seletor de receitas.
+- **Compras**: soma os ingredientes de todas as receitas planejadas, agrupa por corredor do mercado e permite marcar o que já foi comprado.
 
-1. Install dependencies
+O estado fica só em memória: fechar o app apaga o cardápio e as marcações.
 
-   ```bash
-   npm install
-   ```
+## Requisitos
 
-2. Start the app
+- Node.js 24 (a versão usada no CI). O Expo SDK 58 aceita `^22.13.0 || ^24.3.0 || ^26.0.0 || >=27.0.0`
+- npm (o repositório usa `package-lock.json`)
 
-   ```bash
-   npx expo start
-   ```
+## Comandos
 
-In the output, you'll find options to open the app in a
+| Comando | O que faz |
+|---|---|
+| `npm ci` | Instala as dependências exatas do lockfile |
+| `npx expo start` | Sobe o servidor de desenvolvimento (abre em development build, emulador, simulador ou web) |
+| `npm test` | Roda os testes (Jest + React Native Testing Library) |
+| `npm run lint` | Roda o ESLint com a flat config do Expo (`eslint.config.js`); qualquer warning reprova |
+| `npm run typecheck` | Checa os tipos com `tsc --noEmit` |
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Para adicionar uma dependência, use `npx expo install <pacote>`: ele escolhe a versão compatível com o SDK.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+O CI (`.github/workflows/ci.yml`) roda typecheck, lint e testes em todo pull request e em todo push para `dev` e `prod`.
 
-## Get a fresh project
+## Estrutura
 
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+src/
+  app/          rotas do Expo Router (cada arquivo é uma tela; _layout.tsx define o navegador)
+  components/   componentes de renderização, sem lógica
+  hooks/        estado, regras de negócio e handlers (useMealPlanner, useShoppingList, ...)
+  providers/    MealPlannerProvider, que compartilha o cardápio entre as abas
+  types/        todos os tipos
+  constants/    dias, horários e rótulos
+  mock/         receitas de exemplo
+  utils/        formatadores puros
+  __tests__/    testes de tela e de rotas
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+As regras de código do projeto (sem comentários, `export default`, lógica em hooks, tipos fora dos componentes, código em inglês) estão no [`AGENTS.md`](AGENTS.md).
 
-### Other setup steps
+## Fluxo de branches
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- `prod` é a branch principal: é o que o usuário final usa.
+- `dev` recebe as features novas. Os pull requests de feature apontam para `dev`.
+- Depois de validado em `dev`, o código segue para `prod`.
