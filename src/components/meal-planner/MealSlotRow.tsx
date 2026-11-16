@@ -3,14 +3,21 @@ import { Link } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { Pressable, Text, View } from 'react-native';
 
+import { ADD_RECIPE_TEXT } from '@/constants/mealSchedule';
 import useMealSlotRow from '@/hooks/useMealSlotRow';
 import useThemeColors from '@/hooks/useThemeColors';
 import type { MealSlotRowProps } from '@/types/components';
 
 export default function MealSlotRow(mealSlotRowProps: MealSlotRowProps) {
   const themeColors = useThemeColors();
-  const { plannedRecipe, slotLabel, addRecipeLabel, removeRecipeLabel, recipePickerHref, removePlannedRecipe } =
-    useMealSlotRow(mealSlotRowProps);
+  const {
+    plannedRecipe,
+    slotLabel,
+    addRecipeAccessibilityLabel,
+    removeRecipeAccessibilityLabel,
+    recipePickerHref,
+    removePlannedRecipe,
+  } = useMealSlotRow(mealSlotRowProps);
 
   return (
     <View style={{ gap: 8 }}>
@@ -41,7 +48,7 @@ export default function MealSlotRow(mealSlotRowProps: MealSlotRowProps) {
           </View>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={removeRecipeLabel}
+            accessibilityLabel={removeRecipeAccessibilityLabel}
             hitSlop={8}
             onPress={removePlannedRecipe}
             style={({ pressed }) => ({
@@ -62,7 +69,7 @@ export default function MealSlotRow(mealSlotRowProps: MealSlotRowProps) {
         <Link href={recipePickerHref} asChild>
           <Pressable
             role="button"
-            accessibilityLabel={addRecipeLabel}
+            accessibilityLabel={addRecipeAccessibilityLabel}
             style={({ pressed }) => ({
               minHeight: 56,
               flexDirection: 'row',
@@ -77,7 +84,7 @@ export default function MealSlotRow(mealSlotRowProps: MealSlotRowProps) {
               opacity: pressed ? 0.5 : 1,
             })}>
             <SymbolView name={{ ios: 'plus', android: 'add', web: 'add' }} size={16} tintColor={themeColors.tint} />
-            <Text style={{ fontSize: 15, fontWeight: '600', color: themeColors.tint }}>Adicionar receita</Text>
+            <Text style={{ fontSize: 15, fontWeight: '600', color: themeColors.tint }}>{ADD_RECIPE_TEXT}</Text>
           </Pressable>
         </Link>
       )}

@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 
-import { MEAL_SLOT_LABELS, WEEK_DAY_LABELS } from '@/constants/mealSchedule';
+import { ADD_RECIPE_TEXT, MEAL_SLOT_LABELS, WEEK_DAY_LABELS } from '@/constants/mealSchedule';
 import type { MealSlotRowProps } from '@/types/components';
 
 export default function useMealSlotRow({ dayPlan, slot, onRemoveRecipe }: MealSlotRowProps) {
@@ -15,8 +15,8 @@ export default function useMealSlotRow({ dayPlan, slot, onRemoveRecipe }: MealSl
   return {
     plannedRecipe: dayPlan[slot],
     slotLabel,
-    addRecipeLabel: `Adicionar ${slotLabel.toLowerCase()} de ${dayLabel}`,
-    removeRecipeLabel: `Remover ${slotLabel.toLowerCase()} de ${dayLabel}`,
+    addRecipeAccessibilityLabel: `${ADD_RECIPE_TEXT} ao ${slotLabel.toLowerCase()} de ${dayLabel}`,
+    removeRecipeAccessibilityLabel: `Remover ${slotLabel.toLowerCase()} de ${dayLabel}`,
     recipePickerHref: { pathname: '/recipe-picker', params: { day: dayPlan.day, slot } } as const,
     removePlannedRecipe,
   };

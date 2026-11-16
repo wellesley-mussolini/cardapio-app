@@ -26,3 +26,5 @@ export const MEAL_SLOT_LABELS: Record<MealSlot, string> = {
   lunch: 'Almoço',
   dinner: 'Jantar',
 };
+
+export const ADD_RECIPE_TEXT = 'Adicionar receita';

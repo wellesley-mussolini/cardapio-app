@@ -48,13 +48,13 @@ describe('PlannerScreen', () => {
     for (const dayLabel of ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo']) {
       expect(screen.getByText(dayLabel)).toBeOnTheScreen();
     }
-    expect(screen.getAllByRole('button', { name: /^Adicionar (almoço|jantar) de / })).toHaveLength(14);
+    expect(screen.getAllByRole('button', { name: /^Adicionar receita ao (almoço|jantar) de / })).toHaveLength(14);
   });
 
   it('adds the recipe chosen in the picker to the tapped slot', async () => {
     const router = await renderPlannerWithPicker();
 
-    await fireEvent.press(screen.getByRole('button', { name: 'Adicionar almoço de Segunda' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Adicionar receita ao almoço de Segunda' }));
 
     expect(router).toHavePathname('/recipe-picker');
     expect(router).toHaveSearchParams({ day: 'monday', slot: 'lunch' });
@@ -63,19 +63,19 @@ describe('PlannerScreen', () => {
 
     expect(router).toHavePathname('/');
     expect(screen.getByText('Macarrão à bolonhesa')).toBeOnTheScreen();
-    expect(screen.queryByRole('button', { name: 'Adicionar almoço de Segunda' })).not.toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Adicionar jantar de Segunda' })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Adicionar receita ao almoço de Segunda' })).not.toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Adicionar receita ao jantar de Segunda' })).toBeOnTheScreen();
   });
 
   it('removes a planned recipe and shows the empty slot again', async () => {
     await renderPlannerWithPicker();
-    await fireEvent.press(screen.getByRole('button', { name: 'Adicionar jantar de Sexta' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Adicionar receita ao jantar de Sexta' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Omelete de legumes, 20 min' }));
 
     await fireEvent.press(screen.getByRole('button', { name: 'Remover jantar de Sexta' }));
 
     expect(screen.queryByText('Omelete de legumes')).not.toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Adicionar jantar de Sexta' })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Adicionar receita ao jantar de Sexta' })).toBeOnTheScreen();
   });
 
   it('leaves the picker only once when a recipe is chosen twice before the screen updates', async () => {
@@ -88,7 +88,7 @@ describe('PlannerScreen', () => {
       },
       { initialUrl: '/' },
     );
-    await fireEvent.press(screen.getByRole('button', { name: 'Adicionar almoço de Segunda' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Adicionar receita ao almoço de Segunda' }));
 
     await fireEvent.press(screen.getByRole('button', { name: 'Escolher a primeira receita duas vezes' }));
 
