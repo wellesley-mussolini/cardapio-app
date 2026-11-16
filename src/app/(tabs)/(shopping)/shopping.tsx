@@ -7,7 +7,7 @@ import useThemeColors from '@/hooks/useThemeColors';
 
 export default function ShoppingScreen() {
   const themeColors = useThemeColors();
-  const { sections, purchasedCount, totalCount, extractItemKey, renderSectionHeader, renderShoppingItem } =
+  const { sections, hasShoppingItems, purchaseProgressLabel, extractItemKey, renderSectionHeader, renderShoppingItem } =
     useShoppingScreen();
 
   return (
@@ -19,7 +19,7 @@ export default function ShoppingScreen() {
       keyExtractor={extractItemKey}
       stickySectionHeadersEnabled={false}
       ListHeaderComponent={
-        totalCount > 0 ? <ShoppingProgress purchasedCount={purchasedCount} totalCount={totalCount} /> : undefined
+        hasShoppingItems ? <ShoppingProgress purchaseProgressLabel={purchaseProgressLabel} /> : undefined
       }
       ListEmptyComponent={<EmptyShoppingList />}
       renderSectionHeader={renderSectionHeader}

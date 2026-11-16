@@ -28,8 +28,7 @@ export type ShoppingSectionHeaderProps = {
 };
 
 export type ShoppingProgressProps = {
-  purchasedCount: number;
-  totalCount: number;
+  purchaseProgressLabel: string;
 };
 
 export type RecipeOptionRowProps = {

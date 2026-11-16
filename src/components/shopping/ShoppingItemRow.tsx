@@ -6,7 +6,6 @@ import useShoppingItemRow from '@/hooks/useShoppingItemRow';
 import useThemeColors from '@/hooks/useThemeColors';
 import type { ShoppingItemRowProps } from '@/types/components';
 
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 const CSS_EASE_OUT = cubicBezier(0.23, 1, 0.32, 1);
 
 export default function ShoppingItemRow({ shoppingItem, checked, onToggle }: ShoppingItemRowProps) {
@@ -14,7 +13,7 @@ export default function ShoppingItemRow({ shoppingItem, checked, onToggle }: Sho
   const { quantityLabel, accessibilityLabel, toggleThisItem } = useShoppingItemRow({ shoppingItem, onToggle });
 
   return (
-    <AnimatedPressable
+    <Pressable
       accessibilityRole="checkbox"
       accessibilityState={{ checked }}
       accessibilityLabel={accessibilityLabel}
@@ -27,10 +26,6 @@ export default function ShoppingItemRow({ shoppingItem, checked, onToggle }: Sho
         paddingHorizontal: 16,
         paddingVertical: 12,
         backgroundColor: themeColors.cardBackground,
-        opacity: checked ? 0.4 : 1,
-        transitionProperty: 'opacity',
-        transitionDuration: 150,
-        transitionTimingFunction: CSS_EASE_OUT,
       }}>
       <SymbolView
         name={
@@ -42,18 +37,22 @@ export default function ShoppingItemRow({ shoppingItem, checked, onToggle }: Sho
         tintColor={checked ? themeColors.success : themeColors.secondaryLabel}
       />
       <View style={{ flex: 1 }}>
-        <Text
+        <Animated.Text
           style={{
             fontSize: 17,
             color: themeColors.label,
             textDecorationLine: checked ? 'line-through' : 'none',
+            opacity: checked ? 0.7 : 1,
+            transitionProperty: 'opacity',
+            transitionDuration: 150,
+            transitionTimingFunction: CSS_EASE_OUT,
           }}>
           {shoppingItem.name}
-        </Text>
+        </Animated.Text>
       </View>
       <Text selectable style={{ fontSize: 15, color: themeColors.secondaryLabel, fontVariant: ['tabular-nums'] }}>
         {quantityLabel}
       </Text>
-    </AnimatedPressable>
+    </Pressable>
   );
 }

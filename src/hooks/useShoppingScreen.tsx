@@ -6,6 +6,7 @@ import ShoppingSectionHeader from '@/components/shopping/ShoppingSectionHeader';
 import useMealPlanner from '@/hooks/useMealPlanner';
 import useShoppingList from '@/hooks/useShoppingList';
 import type { ShoppingItem, ShoppingSection } from '@/types/meal';
+import formatPurchaseProgress from '@/utils/formatPurchaseProgress';
 
 export default function useShoppingScreen() {
   const { aggregatedIngredients } = useMealPlanner();
@@ -25,5 +26,12 @@ export default function useShoppingScreen() {
     [isChecked, toggleItem],
   );
 
-  return { sections, purchasedCount, totalCount, extractItemKey, renderSectionHeader, renderShoppingItem };
+  return {
+    sections,
+    hasShoppingItems: totalCount > 0,
+    purchaseProgressLabel: formatPurchaseProgress(purchasedCount, totalCount),
+    extractItemKey,
+    renderSectionHeader,
+    renderShoppingItem,
+  };
 }
