@@ -1,4 +1,4 @@
-export type CategoryAisle = 'hortifruti' | 'acougue' | 'mercearia' | 'padaria';
+export type CategoryAisle = 'produce' | 'butcher' | 'grocery' | 'bakery';
 
 export type Ingredient = {
   id: string;

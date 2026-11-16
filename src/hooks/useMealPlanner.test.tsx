@@ -75,7 +75,7 @@ describe('useMealPlanner', () => {
 
     const onionItems = filterItemsByIngredient(result.current.aggregatedIngredients, 'ing_cebola');
     expect(onionItems).toHaveLength(1);
-    expect(onionItems[0]).toMatchObject({ name: 'Cebola', totalAmount: 3, unit: 'un', category: 'hortifruti' });
+    expect(onionItems[0]).toMatchObject({ name: 'Cebola', totalAmount: 3, unit: 'un', category: 'produce' });
     const oliveOilItems = filterItemsByIngredient(result.current.aggregatedIngredients, 'ing_azeite');
     expect(oliveOilItems[0].totalAmount).toBe(50);
   });
@@ -112,7 +112,7 @@ describe('useMealPlanner', () => {
       title: 'Cebola caramelizada',
       prepTime: 30,
       image: '',
-      ingredients: [{ id: 'ing_cebola', name: 'Cebola', amount: 200, unit: 'g', category: 'hortifruti' }],
+      ingredients: [{ id: 'ing_cebola', name: 'Cebola', amount: 200, unit: 'g', category: 'produce' }],
     };
 
     await act(() => {

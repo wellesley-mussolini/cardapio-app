@@ -10,10 +10,10 @@ jest.mock('expo-haptics', () => ({
 }));
 
 const shoppingItems: ShoppingItem[] = [
-  { key: 'ing_pao_forma:fatias', ingredientId: 'ing_pao_forma', name: 'Pão de forma', totalAmount: 4, unit: 'fatias', category: 'padaria' },
-  { key: 'ing_cebola:un', ingredientId: 'ing_cebola', name: 'Cebola', totalAmount: 3, unit: 'un', category: 'hortifruti' },
-  { key: 'ing_carne_moida:g', ingredientId: 'ing_carne_moida', name: 'Carne moída', totalAmount: 400, unit: 'g', category: 'acougue' },
-  { key: 'ing_tomate:un', ingredientId: 'ing_tomate', name: 'Tomate', totalAmount: 5, unit: 'un', category: 'hortifruti' },
+  { key: 'ing_pao_forma:fatias', ingredientId: 'ing_pao_forma', name: 'Pão de forma', totalAmount: 4, unit: 'fatias', category: 'bakery' },
+  { key: 'ing_cebola:un', ingredientId: 'ing_cebola', name: 'Cebola', totalAmount: 3, unit: 'un', category: 'produce' },
+  { key: 'ing_carne_moida:g', ingredientId: 'ing_carne_moida', name: 'Carne moída', totalAmount: 400, unit: 'g', category: 'butcher' },
+  { key: 'ing_tomate:un', ingredientId: 'ing_tomate', name: 'Tomate', totalAmount: 5, unit: 'un', category: 'produce' },
 ];
 
 describe('useShoppingList', () => {

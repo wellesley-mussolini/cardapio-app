@@ -3,13 +3,13 @@ import { useCallback, useMemo, useState } from 'react';
 
 import type { CategoryAisle, ShoppingItem, ShoppingSection } from '@/types/meal';
 
-const AISLES_IN_STORE_ORDER: CategoryAisle[] = ['hortifruti', 'acougue', 'mercearia', 'padaria'];
+const AISLES_IN_STORE_ORDER: CategoryAisle[] = ['produce', 'butcher', 'grocery', 'bakery'];
 
 const AISLE_TITLES: Record<CategoryAisle, string> = {
-  hortifruti: 'Hortifrúti',
-  acougue: 'Açougue',
-  mercearia: 'Mercearia',
-  padaria: 'Padaria',
+  produce: 'Hortifrúti',
+  butcher: 'Açougue',
+  grocery: 'Mercearia',
+  bakery: 'Padaria',
 };
 
 function createPurchaseMark(shoppingItem: ShoppingItem) {
