@@ -12,8 +12,20 @@ const AISLE_TITLES: Record<CategoryAisle, string> = {
   bakery: 'Padaria',
 };
 
-function createPurchaseMark(shoppingItem: ShoppingItem) {
-  return `${shoppingItem.key}@${shoppingItem.totalAmount}`;
+const AMOUNT_COMPARISON_TOLERANCE = 1e-9;
+
+function hasPurchasedEnough(purchasedAmount: number | undefined, shoppingItem: ShoppingItem) {
+  return purchasedAmount !== undefined && purchasedAmount >= shoppingItem.totalAmount - AMOUNT_COMPARISON_TOLERANCE;
+}
+
+function keepPurchasesStillListed(
+  purchasedAmountsByKey: ReadonlyMap<string, number>,
+  shoppingItemsByKey: ReadonlyMap<string, ShoppingItem>,
+) {
+  const purchasesStillListed = [...purchasedAmountsByKey].filter(([itemKey]) => shoppingItemsByKey.has(itemKey));
+  return purchasesStillListed.length === purchasedAmountsByKey.size
+    ? purchasedAmountsByKey
+    : new Map(purchasesStillListed);
 }
 
 function playPurchaseHaptic() {
@@ -24,12 +36,20 @@ function playPurchaseHaptic() {
 }
 
 export default function useShoppingList(shoppingItems: ShoppingItem[]) {
-  const [purchaseMarks, setPurchaseMarks] = useState<ReadonlySet<string>>(() => new Set());
+  const [purchasedAmountsByKey, setPurchasedAmountsByKey] = useState<ReadonlyMap<string, number>>(() => new Map());
 
   const shoppingItemsByKey = useMemo(
     () => new Map(shoppingItems.map((shoppingItem) => [shoppingItem.key, shoppingItem])),
     [shoppingItems],
   );
+
+  const [previousShoppingItemsByKey, setPreviousShoppingItemsByKey] = useState(shoppingItemsByKey);
+  if (previousShoppingItemsByKey !== shoppingItemsByKey) {
+    setPreviousShoppingItemsByKey(shoppingItemsByKey);
+    setPurchasedAmountsByKey((currentPurchasedAmounts) =>
+      keepPurchasesStillListed(currentPurchasedAmounts, shoppingItemsByKey),
+    );
+  }
 
   const sections = useMemo<ShoppingSection[]>(
     () =>
@@ -41,6 +61,14 @@ export default function useShoppingList(shoppingItems: ShoppingItem[]) {
     [shoppingItems],
   );
 
+  const isChecked = useCallback(
+    (itemKey: string) => {
+      const shoppingItem = shoppingItemsByKey.get(itemKey);
+      return shoppingItem !== undefined && hasPurchasedEnough(purchasedAmountsByKey.get(itemKey), shoppingItem);
+    },
+    [shoppingItemsByKey, purchasedAmountsByKey],
+  );
+
   const toggleItem = useCallback(
     (itemKey: string) => {
       const shoppingItem = shoppingItemsByKey.get(itemKey);
@@ -48,31 +76,22 @@ export default function useShoppingList(shoppingItems: ShoppingItem[]) {
         return;
       }
       playPurchaseHaptic();
-      const purchaseMark = createPurchaseMark(shoppingItem);
-      setPurchaseMarks((currentPurchaseMarks) => {
-        const updatedPurchaseMarks = new Set(currentPurchaseMarks);
-        if (updatedPurchaseMarks.has(purchaseMark)) {
-          updatedPurchaseMarks.delete(purchaseMark);
+      setPurchasedAmountsByKey((currentPurchasedAmounts) => {
+        const updatedPurchasedAmounts = new Map(currentPurchasedAmounts);
+        if (hasPurchasedEnough(currentPurchasedAmounts.get(itemKey), shoppingItem)) {
+          updatedPurchasedAmounts.delete(itemKey);
         } else {
-          updatedPurchaseMarks.add(purchaseMark);
+          updatedPurchasedAmounts.set(itemKey, shoppingItem.totalAmount);
         }
-        return updatedPurchaseMarks;
+        return updatedPurchasedAmounts;
       });
     },
     [shoppingItemsByKey],
   );
 
-  const isChecked = useCallback(
-    (itemKey: string) => {
-      const shoppingItem = shoppingItemsByKey.get(itemKey);
-      return shoppingItem ? purchaseMarks.has(createPurchaseMark(shoppingItem)) : false;
-    },
-    [shoppingItemsByKey, purchaseMarks],
-  );
-
   const purchasedCount = useMemo(
-    () => shoppingItems.filter((shoppingItem) => purchaseMarks.has(createPurchaseMark(shoppingItem))).length,
-    [shoppingItems, purchaseMarks],
+    () => shoppingItems.filter((shoppingItem) => isChecked(shoppingItem.key)).length,
+    [shoppingItems, isChecked],
   );
 
   return { sections, isChecked, toggleItem, purchasedCount, totalCount: shoppingItems.length };
